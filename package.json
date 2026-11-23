@@ -6,6 +6,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
+    "generate:types": "node --env-file=.env.local ./node_modules/.bin/cf-content-types-generator -s $CONTENTFUL_SPACE_ID -t $CONTENTFUL_DELIVERY_TOKEN -o src/types/contentful -d -r -g -X",
     "lint": "eslint"
   },
   "dependencies": {
@@ -21,6 +22,7 @@
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "cf-content-types-generator": "^3.0.1",
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
     "tailwindcss": "4.3.3",
