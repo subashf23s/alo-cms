@@ -1,4 +1,3 @@
-import CFImage from '@/components/cf-image';
 import RichText from '@/components/rich-text';
 import { getAllSlugs, getCategory } from '@/lib/contentful';
 import { seoMetadata } from '@/lib/seo';
@@ -30,13 +29,30 @@ export default function CategoriesPage({ params }: CategoriesPageProps) {
 function CategoriesPageSkeleton() {
   return <section>Loading...</section>;
 }
+function buildCategoryJsonLd(fields: Record<string, string>) {
+  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000';
+  const categoryUrl = `${baseUrl}/categories/${fields.slug}`;
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    '@id': `${categoryUrl}#webpage`,
+    url: categoryUrl,
+    name: fields.title,
+    description: fields.description,
+  };
+}
 async function CategoriesPageView({ params }: CategoriesPageProps) {
   const { slug } = await params;
   const category = await getCategory(slug);
   if (!category) notFound();
   const fields = category.fields;
+  const jsonLd = buildCategoryJsonLd(fields);
   return (
     <>
+      <script
+        type='application/ld+json'
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <section className='text-center'>
         <h1 className='text-2xl font-semibold'>{fields.name}</h1>
         <RichText document={fields.intro} />
