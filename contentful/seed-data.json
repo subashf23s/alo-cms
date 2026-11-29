@@ -1,0 +1,638 @@
+{
+  "contentTypes": [],
+  "editorInterfaces": [],
+  "entries": [
+    {
+      "sys": {
+        "type": "Entry",
+        "id": "alo-demo-settings",
+        "version": 1,
+        "contentType": {
+          "sys": { "type": "Link", "linkType": "ContentType", "id": "siteSettings" }
+        }
+      },
+      "fields": {
+        "siteName": { "en-US": "Alo Everyday" },
+        "headerMenu": {
+          "en-US": { "sys": { "type": "Link", "linkType": "Entry", "id": "alo-demo-header-menu" } }
+        },
+        "footerMenu": {
+          "en-US": { "sys": { "type": "Link", "linkType": "Entry", "id": "alo-demo-footer-menu" } }
+        },
+        "homePage": {
+          "en-US": { "sys": { "type": "Link", "linkType": "Entry", "id": "alo-demo-home" } }
+        },
+        "announcementText": { "en-US": "Free shipping on orders over $75" },
+        "announcementUrl": { "en-US": "/shipping" },
+        "defaultSeoTitle": { "en-US": "Alo Everyday | Thoughtful goods for daily life" },
+        "defaultSeoDescription": {
+          "en-US": "Discover considered home goods and everyday carry essentials, chosen to make daily rituals feel special."
+        }
+      }
+    },
+    {
+      "sys": {
+        "type": "Entry",
+        "id": "alo-demo-home",
+        "version": 1,
+        "contentType": {
+          "sys": { "type": "Link", "linkType": "ContentType", "id": "homePage" }
+        }
+      },
+      "fields": {
+        "title": { "en-US": "Alo Everyday home page" },
+        "sections": {
+          "en-US": [
+            { "sys": { "type": "Link", "linkType": "Entry", "id": "alo-demo-section-hero" } },
+            { "sys": { "type": "Link", "linkType": "Entry", "id": "alo-demo-section-categories" } },
+            { "sys": { "type": "Link", "linkType": "Entry", "id": "alo-demo-section-products" } },
+            { "sys": { "type": "Link", "linkType": "Entry", "id": "alo-demo-section-editorial" } },
+            { "sys": { "type": "Link", "linkType": "Entry", "id": "alo-demo-section-promo" } }
+          ]
+        }
+      }
+    },
+    {
+      "sys": {
+        "type": "Entry",
+        "id": "alo-demo-header-menu",
+        "version": 1,
+        "contentType": {
+          "sys": { "type": "Link", "linkType": "ContentType", "id": "navigationMenu" }
+        }
+      },
+      "fields": {
+        "name": { "en-US": "Header navigation" },
+        "items": {
+          "en-US": [
+            { "sys": { "type": "Link", "linkType": "Entry", "id": "alo-demo-nav-shop" } },
+            { "sys": { "type": "Link", "linkType": "Entry", "id": "alo-demo-nav-edit" } }
+          ]
+        }
+      }
+    },
+    {
+      "sys": {
+        "type": "Entry",
+        "id": "alo-demo-footer-menu",
+        "version": 1,
+        "contentType": {
+          "sys": { "type": "Link", "linkType": "ContentType", "id": "navigationMenu" }
+        }
+      },
+      "fields": {
+        "name": { "en-US": "Footer navigation" },
+        "items": {
+          "en-US": [
+            { "sys": { "type": "Link", "linkType": "Entry", "id": "alo-demo-nav-home-goods" } },
+            { "sys": { "type": "Link", "linkType": "Entry", "id": "alo-demo-nav-carry" } },
+            { "sys": { "type": "Link", "linkType": "Entry", "id": "alo-demo-nav-edit" } }
+          ]
+        }
+      }
+    },
+    {
+      "sys": {
+        "type": "Entry",
+        "id": "alo-demo-nav-shop",
+        "version": 1,
+        "contentType": {
+          "sys": { "type": "Link", "linkType": "ContentType", "id": "navigationItem" }
+        }
+      },
+      "fields": {
+        "label": { "en-US": "Shop" },
+        "target": {
+          "en-US": { "sys": { "type": "Link", "linkType": "Entry", "id": "alo-demo-category-home" } }
+        },
+        "children": {
+          "en-US": [
+            { "sys": { "type": "Link", "linkType": "Entry", "id": "alo-demo-nav-home-goods" } },
+            { "sys": { "type": "Link", "linkType": "Entry", "id": "alo-demo-nav-carry" } },
+            { "sys": { "type": "Link", "linkType": "Entry", "id": "alo-demo-nav-mug" } }
+          ]
+        }
+      }
+    },
+    {
+      "sys": {
+        "type": "Entry",
+        "id": "alo-demo-nav-home-goods",
+        "version": 1,
+        "contentType": {
+          "sys": { "type": "Link", "linkType": "ContentType", "id": "navigationItem" }
+        }
+      },
+      "fields": {
+        "label": { "en-US": "Home goods" },
+        "target": {
+          "en-US": { "sys": { "type": "Link", "linkType": "Entry", "id": "alo-demo-category-home" } }
+        }
+      }
+    },
+    {
+      "sys": {
+        "type": "Entry",
+        "id": "alo-demo-nav-carry",
+        "version": 1,
+        "contentType": {
+          "sys": { "type": "Link", "linkType": "ContentType", "id": "navigationItem" }
+        }
+      },
+      "fields": {
+        "label": { "en-US": "Everyday carry" },
+        "target": {
+          "en-US": { "sys": { "type": "Link", "linkType": "Entry", "id": "alo-demo-category-carry" } }
+        }
+      }
+    },
+    {
+      "sys": {
+        "type": "Entry",
+        "id": "alo-demo-nav-mug",
+        "version": 1,
+        "contentType": {
+          "sys": { "type": "Link", "linkType": "ContentType", "id": "navigationItem" }
+        }
+      },
+      "fields": {
+        "label": { "en-US": "The everyday mug" },
+        "target": {
+          "en-US": { "sys": { "type": "Link", "linkType": "Entry", "id": "alo-demo-product-mug" } }
+        }
+      }
+    },
+    {
+      "sys": {
+        "type": "Entry",
+        "id": "alo-demo-nav-edit",
+        "version": 1,
+        "contentType": {
+          "sys": { "type": "Link", "linkType": "ContentType", "id": "navigationItem" }
+        }
+      },
+      "fields": {
+        "label": { "en-US": "The Everyday Edit" },
+        "target": {
+          "en-US": { "sys": { "type": "Link", "linkType": "Entry", "id": "alo-demo-page-edit" } }
+        }
+      }
+    },
+    {
+      "sys": {
+        "type": "Entry",
+        "id": "alo-demo-category-home",
+        "version": 1,
+        "contentType": {
+          "sys": { "type": "Link", "linkType": "ContentType", "id": "category" }
+        }
+      },
+      "fields": {
+        "name": { "en-US": "Home goods" },
+        "slug": { "en-US": "home-goods" },
+        "intro": {
+          "en-US": {
+            "nodeType": "document",
+            "data": {},
+            "content": [
+              {
+                "nodeType": "paragraph",
+                "data": {},
+                "content": [
+                  {
+                    "nodeType": "text",
+                    "value": "Small, useful objects for slower mornings, shared meals, and the everyday rituals in between.",
+                    "marks": [],
+                    "data": {}
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "featuredProducts": {
+          "en-US": [
+            { "sys": { "type": "Link", "linkType": "Entry", "id": "alo-demo-product-mug" } },
+            { "sys": { "type": "Link", "linkType": "Entry", "id": "alo-demo-product-vase" } }
+          ]
+        },
+        "seoTitle": { "en-US": "Home goods | Alo Everyday" },
+        "seoDescription": {
+          "en-US": "Thoughtful home goods for everyday rituals, from your first coffee to a simple centerpiece."
+        }
+      }
+    },
+    {
+      "sys": {
+        "type": "Entry",
+        "id": "alo-demo-category-carry",
+        "version": 1,
+        "contentType": {
+          "sys": { "type": "Link", "linkType": "ContentType", "id": "category" }
+        }
+      },
+      "fields": {
+        "name": { "en-US": "Everyday carry" },
+        "slug": { "en-US": "everyday-carry" },
+        "intro": {
+          "en-US": {
+            "nodeType": "document",
+            "data": {},
+            "content": [
+              {
+                "nodeType": "paragraph",
+                "data": {},
+                "content": [
+                  {
+                    "nodeType": "text",
+                    "value": "Easy companions for commutes, quick errands, and the plans that take you a little further.",
+                    "marks": [],
+                    "data": {}
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "featuredProducts": {
+          "en-US": [
+            { "sys": { "type": "Link", "linkType": "Entry", "id": "alo-demo-product-tote" } },
+            { "sys": { "type": "Link", "linkType": "Entry", "id": "alo-demo-product-pouch" } }
+          ]
+        },
+        "seoTitle": { "en-US": "Everyday carry | Alo Everyday" },
+        "seoDescription": {
+          "en-US": "Explore useful bags and organizers made for everyday movement."
+        }
+      }
+    },
+    {
+      "sys": {
+        "type": "Entry",
+        "id": "alo-demo-product-mug",
+        "version": 1,
+        "contentType": {
+          "sys": { "type": "Link", "linkType": "ContentType", "id": "product" }
+        }
+      },
+      "fields": {
+        "title": { "en-US": "The Everyday Mug" },
+        "slug": { "en-US": "the-everyday-mug" },
+        "shortDescription": { "en-US": "A comfortable stoneware mug for the daily pour." },
+        "description": {
+          "en-US": {
+            "nodeType": "document",
+            "data": {},
+            "content": [
+              {
+                "nodeType": "paragraph",
+                "data": {},
+                "content": [
+                  {
+                    "nodeType": "text",
+                    "value": "A balanced shape, a generous handle, and a softly speckled glaze make this an easy favourite for coffee, tea, and everything in between.",
+                    "marks": [],
+                    "data": {}
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "primaryCategory": {
+          "en-US": { "sys": { "type": "Link", "linkType": "Entry", "id": "alo-demo-category-home" } }
+        },
+        "features": {
+          "en-US": ["Comfortable loop handle", "Glazed stoneware", "Everyday tableware"]
+        },
+        "badges": { "en-US": ["Bestseller", "Everyday"] },
+        "specs": {
+          "en-US": { "material": "Stoneware", "care": "Hand wash recommended", "capacity": "355 ml" }
+        },
+        "relatedProducts": {
+          "en-US": [{ "sys": { "type": "Link", "linkType": "Entry", "id": "alo-demo-product-vase" } }]
+        },
+        "seoTitle": { "en-US": "The Everyday Mug | Alo Everyday" },
+        "seoDescription": {
+          "en-US": "Meet a comfortable stoneware mug designed for your daily coffee and tea rituals."
+        }
+      }
+    },
+    {
+      "sys": {
+        "type": "Entry",
+        "id": "alo-demo-product-vase",
+        "version": 1,
+        "contentType": {
+          "sys": { "type": "Link", "linkType": "ContentType", "id": "product" }
+        }
+      },
+      "fields": {
+        "title": { "en-US": "Soft Form Bud Vase" },
+        "slug": { "en-US": "soft-form-bud-vase" },
+        "shortDescription": { "en-US": "A sculptural little vase for a single stem." },
+        "description": {
+          "en-US": {
+            "nodeType": "document",
+            "data": {},
+            "content": [
+              {
+                "nodeType": "paragraph",
+                "data": {},
+                "content": [
+                  {
+                    "nodeType": "text",
+                    "value": "This simple ceramic vase brings a quiet focal point to a bedside table, bookshelf, or dinner setting. Its small opening is made for one favourite stem.",
+                    "marks": [],
+                    "data": {}
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "primaryCategory": {
+          "en-US": { "sys": { "type": "Link", "linkType": "Entry", "id": "alo-demo-category-home" } }
+        },
+        "features": {
+          "en-US": ["Hand-finished ceramic", "Made for a single stem", "Compact display size"]
+        },
+        "badges": { "en-US": ["New"] },
+        "specs": {
+          "en-US": { "material": "Ceramic", "care": "Wipe clean", "height": "14 cm" }
+        },
+        "relatedProducts": {
+          "en-US": [{ "sys": { "type": "Link", "linkType": "Entry", "id": "alo-demo-product-mug" } }]
+        },
+        "seoTitle": { "en-US": "Soft Form Bud Vase | Alo Everyday" },
+        "seoDescription": {
+          "en-US": "A small sculptural ceramic vase designed to bring a favourite stem into your space."
+        }
+      }
+    },
+    {
+      "sys": {
+        "type": "Entry",
+        "id": "alo-demo-product-tote",
+        "version": 1,
+        "contentType": {
+          "sys": { "type": "Link", "linkType": "ContentType", "id": "product" }
+        }
+      },
+      "fields": {
+        "title": { "en-US": "Daily Canvas Tote" },
+        "slug": { "en-US": "daily-canvas-tote" },
+        "shortDescription": { "en-US": "An unfussy carryall for your everyday plans." },
+        "description": {
+          "en-US": {
+            "nodeType": "document",
+            "data": {},
+            "content": [
+              {
+                "nodeType": "paragraph",
+                "data": {},
+                "content": [
+                  {
+                    "nodeType": "text",
+                    "value": "Roomy enough for the daily essentials and light enough to fold away, this canvas tote is ready for market mornings, library stops, and the long way home.",
+                    "marks": [],
+                    "data": {}
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "primaryCategory": {
+          "en-US": { "sys": { "type": "Link", "linkType": "Entry", "id": "alo-demo-category-carry" } }
+        },
+        "features": {
+          "en-US": ["Sturdy woven canvas", "Interior slip pocket", "Folds flat for storage"]
+        },
+        "badges": { "en-US": ["Everyday"] },
+        "specs": {
+          "en-US": { "material": "Cotton canvas", "care": "Spot clean", "capacity": "18 L" }
+        },
+        "relatedProducts": {
+          "en-US": [{ "sys": { "type": "Link", "linkType": "Entry", "id": "alo-demo-product-pouch" } }]
+        },
+        "seoTitle": { "en-US": "Daily Canvas Tote | Alo Everyday" },
+        "seoDescription": {
+          "en-US": "A lightweight canvas carryall with room for daily essentials and an interior pocket."
+        }
+      }
+    },
+    {
+      "sys": {
+        "type": "Entry",
+        "id": "alo-demo-product-pouch",
+        "version": 1,
+        "contentType": {
+          "sys": { "type": "Link", "linkType": "ContentType", "id": "product" }
+        }
+      },
+      "fields": {
+        "title": { "en-US": "Pocket Organizer Pouch" },
+        "slug": { "en-US": "pocket-organizer-pouch" },
+        "shortDescription": { "en-US": "A neat home for the little things you carry." },
+        "description": {
+          "en-US": {
+            "nodeType": "document",
+            "data": {},
+            "content": [
+              {
+                "nodeType": "paragraph",
+                "data": {},
+                "content": [
+                  {
+                    "nodeType": "text",
+                    "value": "Keep cables, pens, and small essentials together in a soft-sided pouch with a simple zip closure. Toss it into a tote or carry it on its own.",
+                    "marks": [],
+                    "data": {}
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "primaryCategory": {
+          "en-US": { "sys": { "type": "Link", "linkType": "Entry", "id": "alo-demo-category-carry" } }
+        },
+        "features": {
+          "en-US": ["Zip-top closure", "Easy-to-clean lining", "Fits everyday smalls"]
+        },
+        "badges": { "en-US": ["Staff pick"] },
+        "specs": {
+          "en-US": { "material": "Recycled polyester", "care": "Wipe clean", "width": "20 cm" }
+        },
+        "relatedProducts": {
+          "en-US": [{ "sys": { "type": "Link", "linkType": "Entry", "id": "alo-demo-product-tote" } }]
+        },
+        "seoTitle": { "en-US": "Pocket Organizer Pouch | Alo Everyday" },
+        "seoDescription": {
+          "en-US": "A simple zip pouch to keep small daily essentials organized inside your bag."
+        }
+      }
+    },
+    {
+      "sys": {
+        "type": "Entry",
+        "id": "alo-demo-section-hero",
+        "version": 1,
+        "contentType": {
+          "sys": { "type": "Link", "linkType": "ContentType", "id": "heroSection" }
+        }
+      },
+      "fields": {
+        "internalName": { "en-US": "Home hero - everyday rituals" },
+        "eyebrow": { "en-US": "A considered collection" },
+        "heading": { "en-US": "Good things, for everyday." },
+        "body": {
+          "en-US": "Thoughtful pieces, chosen to make the everyday feel a little more special."
+        },
+        "imageAlt": { "en-US": "A calm tabletop with useful everyday objects" },
+        "ctaLabel": { "en-US": "Explore home goods" },
+        "ctaTarget": {
+          "en-US": { "sys": { "type": "Link", "linkType": "Entry", "id": "alo-demo-category-home" } }
+        }
+      }
+    },
+    {
+      "sys": {
+        "type": "Entry",
+        "id": "alo-demo-section-categories",
+        "version": 1,
+        "contentType": {
+          "sys": { "type": "Link", "linkType": "ContentType", "id": "categoryCollectionSection" }
+        }
+      },
+      "fields": {
+        "internalName": { "en-US": "Home category cards" },
+        "title": { "en-US": "Explore the collection" },
+        "intro": { "en-US": "A little something for home and wherever the day takes you." },
+        "categories": {
+          "en-US": [
+            { "sys": { "type": "Link", "linkType": "Entry", "id": "alo-demo-category-home" } },
+            { "sys": { "type": "Link", "linkType": "Entry", "id": "alo-demo-category-carry" } }
+          ]
+        }
+      }
+    },
+    {
+      "sys": {
+        "type": "Entry",
+        "id": "alo-demo-section-products",
+        "version": 1,
+        "contentType": {
+          "sys": { "type": "Link", "linkType": "ContentType", "id": "productCollectionSection" }
+        }
+      },
+      "fields": {
+        "internalName": { "en-US": "Featured products" },
+        "title": { "en-US": "Everyday favourites" },
+        "intro": { "en-US": "Useful pieces worth reaching for, day after day." },
+        "products": {
+          "en-US": [
+            { "sys": { "type": "Link", "linkType": "Entry", "id": "alo-demo-product-mug" } },
+            { "sys": { "type": "Link", "linkType": "Entry", "id": "alo-demo-product-vase" } },
+            { "sys": { "type": "Link", "linkType": "Entry", "id": "alo-demo-product-tote" } },
+            { "sys": { "type": "Link", "linkType": "Entry", "id": "alo-demo-product-pouch" } }
+          ]
+        },
+        "ctaLabel": { "en-US": "Shop all home goods" },
+        "ctaTarget": {
+          "en-US": { "sys": { "type": "Link", "linkType": "Entry", "id": "alo-demo-category-home" } }
+        }
+      }
+    },
+    {
+      "sys": {
+        "type": "Entry",
+        "id": "alo-demo-section-editorial",
+        "version": 1,
+        "contentType": {
+          "sys": { "type": "Link", "linkType": "ContentType", "id": "editorialSection" }
+        }
+      },
+      "fields": {
+        "internalName": { "en-US": "Editorial - make room for a ritual" },
+        "title": { "en-US": "Make room for a small ritual" },
+        "body": {
+          "en-US": {
+            "nodeType": "document",
+            "data": {},
+            "content": [
+              {
+                "nodeType": "paragraph",
+                "data": {},
+                "content": [
+                  {
+                    "nodeType": "text",
+                    "value": "A favourite mug, a fresh stem, a few minutes without rushing. The best routines are often made from simple things we return to.",
+                    "marks": [],
+                    "data": {}
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "imageAlt": { "en-US": "A quiet morning coffee beside a single flower" }
+      }
+    },
+    {
+      "sys": {
+        "type": "Entry",
+        "id": "alo-demo-section-promo",
+        "version": 1,
+        "contentType": {
+          "sys": { "type": "Link", "linkType": "ContentType", "id": "promoBannerSection" }
+        }
+      },
+      "fields": {
+        "internalName": { "en-US": "Shipping promotion" },
+        "title": { "en-US": "A little extra room in your day" },
+        "body": { "en-US": "Enjoy free shipping when your order is over $75." },
+        "ctaLabel": { "en-US": "Browse everyday carry" },
+        "ctaTarget": {
+          "en-US": { "sys": { "type": "Link", "linkType": "Entry", "id": "alo-demo-category-carry" } }
+        }
+      }
+    },
+    {
+      "sys": {
+        "type": "Entry",
+        "id": "alo-demo-page-edit",
+        "version": 1,
+        "contentType": {
+          "sys": { "type": "Link", "linkType": "ContentType", "id": "landingPage" }
+        }
+      },
+      "fields": {
+        "title": { "en-US": "The Everyday Edit" },
+        "slug": { "en-US": "the-everyday-edit" },
+        "excerpt": {
+          "en-US": "A few thoughtful ideas for making ordinary moments feel a little more considered."
+        },
+        "sections": {
+          "en-US": [
+            { "sys": { "type": "Link", "linkType": "Entry", "id": "alo-demo-section-hero" } },
+            { "sys": { "type": "Link", "linkType": "Entry", "id": "alo-demo-section-editorial" } },
+            { "sys": { "type": "Link", "linkType": "Entry", "id": "alo-demo-section-products" } },
+            { "sys": { "type": "Link", "linkType": "Entry", "id": "alo-demo-section-promo" } }
+          ]
+        },
+        "seoTitle": { "en-US": "The Everyday Edit | Alo Everyday" },
+        "seoDescription": {
+          "en-US": "Thoughtful ideas, useful objects, and small rituals for everyday life."
+        }
+      }
+    }
+  ],
+  "assets": [],
+  "locales": [],
+  "webhooks": [],
+  "roles": [],
+  "contentTypeSnippets": [],
+  "tags": []
+}

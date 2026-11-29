@@ -1,0 +1,189 @@
+{
+  "contentTypes": [
+    {
+      "sys": { "type": "ContentType", "id": "siteSettings", "version": 1 },
+      "name": "Site settings",
+      "description": "Global storefront configuration. Create one published entry per environment.",
+      "displayField": "siteName",
+      "fields": [
+        { "id": "siteName", "name": "Site name", "type": "Symbol", "localized": false, "required": true, "validations": [], "disabled": false, "omitted": false },
+        { "id": "logo", "name": "Logo", "type": "Link", "linkType": "Asset", "localized": false, "required": false, "validations": [{ "linkMimetypeGroup": ["image"] }], "disabled": false, "omitted": false },
+        { "id": "heroImage", "name": "Legacy home hero image", "type": "Link", "linkType": "Asset", "localized": false, "required": false, "validations": [{ "linkMimetypeGroup": ["image"] }], "disabled": false, "omitted": false },
+        { "id": "headerMenu", "name": "Header menu", "type": "Link", "linkType": "Entry", "localized": false, "required": false, "validations": [{ "linkContentType": ["navigationMenu"] }], "disabled": false, "omitted": false },
+        { "id": "footerMenu", "name": "Footer menu", "type": "Link", "linkType": "Entry", "localized": false, "required": false, "validations": [{ "linkContentType": ["navigationMenu"] }], "disabled": false, "omitted": false },
+        { "id": "homePage", "name": "Home page content", "type": "Link", "linkType": "Entry", "localized": false, "required": false, "validations": [{ "linkContentType": ["homePage"] }], "disabled": false, "omitted": false },
+        { "id": "announcementText", "name": "Announcement text", "type": "Symbol", "localized": false, "required": false, "validations": [], "disabled": false, "omitted": false },
+        { "id": "announcementUrl", "name": "Announcement URL", "type": "Symbol", "localized": false, "required": false, "validations": [{ "regexp": { "pattern": "^https?://|^/" } }], "disabled": false, "omitted": false },
+        { "id": "defaultSeoTitle", "name": "Default SEO title", "type": "Symbol", "localized": false, "required": false, "validations": [], "disabled": false, "omitted": false },
+        { "id": "defaultSeoDescription", "name": "Default SEO description", "type": "Text", "localized": false, "required": false, "validations": [{ "size": { "max": 320 } }], "disabled": false, "omitted": false }
+      ]
+    },
+    {
+      "sys": { "type": "ContentType", "id": "navigationMenu", "version": 1 },
+      "name": "Navigation menu",
+      "description": "Ordered menu used by the site header or footer.",
+      "displayField": "name",
+      "fields": [
+        { "id": "name", "name": "Name", "type": "Symbol", "localized": false, "required": true, "validations": [], "disabled": false, "omitted": false },
+        { "id": "items", "name": "Menu items", "type": "Array", "localized": false, "required": false, "validations": [{ "size": { "max": 20 } }], "items": { "type": "Link", "linkType": "Entry", "validations": [{ "linkContentType": ["navigationItem"] }] }, "disabled": false, "omitted": false }
+      ]
+    },
+    {
+      "sys": { "type": "ContentType", "id": "navigationItem", "version": 1 },
+      "name": "Navigation item",
+      "description": "A menu link with optional nested items. Set either an internal target or an external URL.",
+      "displayField": "label",
+      "fields": [
+        { "id": "label", "name": "Label", "type": "Symbol", "localized": false, "required": true, "validations": [{ "size": { "max": 60 } }], "disabled": false, "omitted": false },
+        { "id": "target", "name": "Internal target", "type": "Link", "linkType": "Entry", "localized": false, "required": false, "validations": [{ "linkContentType": ["category", "product", "landingPage"] }], "disabled": false, "omitted": false },
+        { "id": "externalUrl", "name": "External URL", "type": "Symbol", "localized": false, "required": false, "validations": [{ "regexp": { "pattern": "^https?://|^/" } }], "disabled": false, "omitted": false },
+        { "id": "children", "name": "Child items", "type": "Array", "localized": false, "required": false, "validations": [{ "size": { "max": 20 } }], "items": { "type": "Link", "linkType": "Entry", "validations": [{ "linkContentType": ["navigationItem"] }] }, "disabled": false, "omitted": false },
+        { "id": "openInNewTab", "name": "Open in new tab", "type": "Boolean", "localized": false, "required": false, "validations": [], "disabled": false, "omitted": false }
+      ]
+    },
+    {
+      "sys": { "type": "ContentType", "id": "product", "version": 1 },
+      "name": "Product",
+      "description": "Merchandising content for one sellable product. Transactional price and inventory belong to the commerce backend.",
+      "displayField": "title",
+      "fields": [
+        { "id": "title", "name": "Product title", "type": "Symbol", "localized": false, "required": true, "validations": [], "disabled": false, "omitted": false },
+        { "id": "slug", "name": "Slug", "type": "Symbol", "localized": false, "required": true, "validations": [{ "unique": true }, { "regexp": { "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" } }], "disabled": false, "omitted": false },
+        { "id": "shortDescription", "name": "Short description", "type": "Text", "localized": false, "required": false, "validations": [{ "size": { "max": 300 } }], "disabled": false, "omitted": false },
+        { "id": "description", "name": "Description", "type": "RichText", "localized": false, "required": false, "validations": [], "disabled": false, "omitted": false },
+        { "id": "primaryCategory", "name": "Primary category", "type": "Link", "linkType": "Entry", "localized": false, "required": true, "validations": [{ "linkContentType": ["category"] }], "disabled": false, "omitted": false },
+        { "id": "additionalCategories", "name": "Additional categories", "type": "Array", "localized": false, "required": false, "validations": [], "items": { "type": "Link", "linkType": "Entry", "validations": [{ "linkContentType": ["category"] }] }, "disabled": false, "omitted": false },
+        { "id": "gallery", "name": "Product gallery", "type": "Array", "localized": false, "required": false, "validations": [{ "size": { "max": 12 } }], "items": { "type": "Link", "linkType": "Asset", "validations": [{ "linkMimetypeGroup": ["image", "video"] }] }, "disabled": false, "omitted": false },
+        { "id": "features", "name": "Feature list", "type": "Array", "localized": false, "required": false, "validations": [], "items": { "type": "Symbol", "validations": [{ "size": { "max": 180 } }] }, "disabled": false, "omitted": false },
+        { "id": "badges", "name": "Badges", "type": "Array", "localized": false, "required": false, "validations": [{ "size": { "max": 8 } }], "items": { "type": "Symbol", "validations": [{ "size": { "max": 32 } }] }, "disabled": false, "omitted": false },
+        { "id": "specs", "name": "Specifications", "type": "Object", "localized": false, "required": false, "validations": [], "disabled": false, "omitted": false },
+        { "id": "relatedProducts", "name": "Related products", "type": "Array", "localized": false, "required": false, "validations": [{ "size": { "max": 8 } }], "items": { "type": "Link", "linkType": "Entry", "validations": [{ "linkContentType": ["product"] }] }, "disabled": false, "omitted": false },
+        { "id": "seoTitle", "name": "SEO title", "type": "Symbol", "localized": false, "required": false, "validations": [{ "size": { "max": 70 } }], "disabled": false, "omitted": false },
+        { "id": "seoDescription", "name": "SEO description", "type": "Text", "localized": false, "required": false, "validations": [{ "size": { "max": 320 } }], "disabled": false, "omitted": false },
+        { "id": "seoImage", "name": "Social sharing image", "type": "Link", "linkType": "Asset", "localized": false, "required": false, "validations": [{ "linkMimetypeGroup": ["image"] }], "disabled": false, "omitted": false }
+      ]
+    },
+    {
+      "sys": { "type": "ContentType", "id": "category", "version": 1 },
+      "name": "Category",
+      "description": "Product collection and category landing page.",
+      "displayField": "name",
+      "fields": [
+        { "id": "name", "name": "Category name", "type": "Symbol", "localized": false, "required": true, "validations": [], "disabled": false, "omitted": false },
+        { "id": "slug", "name": "Slug", "type": "Symbol", "localized": false, "required": true, "validations": [{ "unique": true }, { "regexp": { "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" } }], "disabled": false, "omitted": false },
+        { "id": "intro", "name": "Introduction", "type": "RichText", "localized": false, "required": false, "validations": [], "disabled": false, "omitted": false },
+        { "id": "parentCategory", "name": "Parent category", "type": "Link", "linkType": "Entry", "localized": false, "required": false, "validations": [{ "linkContentType": ["category"] }], "disabled": false, "omitted": false },
+        { "id": "cardImage", "name": "Category card image", "type": "Link", "linkType": "Asset", "localized": false, "required": false, "validations": [{ "linkMimetypeGroup": ["image"] }], "disabled": false, "omitted": false },
+        { "id": "bannerImage", "name": "Category banner image", "type": "Link", "linkType": "Asset", "localized": false, "required": false, "validations": [{ "linkMimetypeGroup": ["image"] }], "disabled": false, "omitted": false },
+        { "id": "featuredProducts", "name": "Featured products", "type": "Array", "localized": false, "required": false, "validations": [{ "size": { "max": 12 } }], "items": { "type": "Link", "linkType": "Entry", "validations": [{ "linkContentType": ["product"] }] }, "disabled": false, "omitted": false },
+        { "id": "seoTitle", "name": "SEO title", "type": "Symbol", "localized": false, "required": false, "validations": [{ "size": { "max": 70 } }], "disabled": false, "omitted": false },
+        { "id": "seoDescription", "name": "SEO description", "type": "Text", "localized": false, "required": false, "validations": [{ "size": { "max": 320 } }], "disabled": false, "omitted": false },
+        { "id": "seoImage", "name": "Social sharing image", "type": "Link", "linkType": "Asset", "localized": false, "required": false, "validations": [{ "linkMimetypeGroup": ["image"] }], "disabled": false, "omitted": false }
+      ]
+    },
+    {
+      "sys": { "type": "ContentType", "id": "homePage", "version": 1 },
+      "name": "Home page",
+      "description": "Singleton home page with editor-ordered content sections.",
+      "displayField": "title",
+      "fields": [
+        { "id": "title", "name": "Internal title", "type": "Symbol", "localized": false, "required": true, "validations": [], "disabled": false, "omitted": false },
+        { "id": "sections", "name": "Page sections", "type": "Array", "localized": false, "required": false, "validations": [{ "size": { "max": 20 } }], "items": { "type": "Link", "linkType": "Entry", "validations": [{ "linkContentType": ["heroSection", "productCollectionSection", "categoryCollectionSection", "editorialSection", "promoBannerSection"] }] }, "disabled": false, "omitted": false }
+      ]
+    },
+    {
+      "sys": { "type": "ContentType", "id": "landingPage", "version": 1 },
+      "name": "Campaign / editorial page",
+      "description": "Slugged landing page composed from reusable content sections.",
+      "displayField": "title",
+      "fields": [
+        { "id": "title", "name": "Page title", "type": "Symbol", "localized": false, "required": true, "validations": [], "disabled": false, "omitted": false },
+        { "id": "slug", "name": "Slug", "type": "Symbol", "localized": false, "required": true, "validations": [{ "unique": true }, { "regexp": { "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" } }], "disabled": false, "omitted": false },
+        { "id": "excerpt", "name": "Excerpt", "type": "Text", "localized": false, "required": false, "validations": [{ "size": { "max": 300 } }], "disabled": false, "omitted": false },
+        { "id": "sections", "name": "Page sections", "type": "Array", "localized": false, "required": false, "validations": [{ "size": { "max": 20 } }], "items": { "type": "Link", "linkType": "Entry", "validations": [{ "linkContentType": ["heroSection", "productCollectionSection", "categoryCollectionSection", "editorialSection", "promoBannerSection"] }] }, "disabled": false, "omitted": false },
+        { "id": "seoTitle", "name": "SEO title", "type": "Symbol", "localized": false, "required": false, "validations": [{ "size": { "max": 70 } }], "disabled": false, "omitted": false },
+        { "id": "seoDescription", "name": "SEO description", "type": "Text", "localized": false, "required": false, "validations": [{ "size": { "max": 320 } }], "disabled": false, "omitted": false },
+        { "id": "seoImage", "name": "Social sharing image", "type": "Link", "linkType": "Asset", "localized": false, "required": false, "validations": [{ "linkMimetypeGroup": ["image"] }], "disabled": false, "omitted": false }
+      ]
+    },
+    {
+      "sys": { "type": "ContentType", "id": "heroSection", "version": 1 },
+      "name": "Hero section",
+      "description": "Prominent editorial or merchandising introduction.",
+      "displayField": "heading",
+      "fields": [
+        { "id": "internalName", "name": "Internal name", "type": "Symbol", "localized": false, "required": true, "validations": [], "disabled": false, "omitted": false },
+        { "id": "eyebrow", "name": "Eyebrow", "type": "Symbol", "localized": false, "required": false, "validations": [], "disabled": false, "omitted": false },
+        { "id": "heading", "name": "Heading", "type": "Symbol", "localized": false, "required": true, "validations": [{ "size": { "max": 100 } }], "disabled": false, "omitted": false },
+        { "id": "body", "name": "Body", "type": "Text", "localized": false, "required": false, "validations": [{ "size": { "max": 500 } }], "disabled": false, "omitted": false },
+        { "id": "image", "name": "Image", "type": "Link", "linkType": "Asset", "localized": false, "required": false, "validations": [{ "linkMimetypeGroup": ["image"] }], "disabled": false, "omitted": false },
+        { "id": "imageAlt", "name": "Image alternative text", "type": "Symbol", "localized": false, "required": false, "validations": [{ "size": { "max": 160 } }], "disabled": false, "omitted": false },
+        { "id": "ctaLabel", "name": "Call-to-action label", "type": "Symbol", "localized": false, "required": false, "validations": [{ "size": { "max": 40 } }], "disabled": false, "omitted": false },
+        { "id": "ctaTarget", "name": "Internal call-to-action target", "type": "Link", "linkType": "Entry", "localized": false, "required": false, "validations": [{ "linkContentType": ["category", "product", "landingPage"] }], "disabled": false, "omitted": false },
+        { "id": "ctaUrl", "name": "External call-to-action URL", "type": "Symbol", "localized": false, "required": false, "validations": [{ "regexp": { "pattern": "^https?://|^/" } }], "disabled": false, "omitted": false }
+      ]
+    },
+    {
+      "sys": { "type": "ContentType", "id": "productCollectionSection", "version": 1 },
+      "name": "Product collection section",
+      "description": "Ordered, curated products for a home or landing page.",
+      "displayField": "title",
+      "fields": [
+        { "id": "internalName", "name": "Internal name", "type": "Symbol", "localized": false, "required": true, "validations": [], "disabled": false, "omitted": false },
+        { "id": "title", "name": "Section title", "type": "Symbol", "localized": false, "required": true, "validations": [], "disabled": false, "omitted": false },
+        { "id": "intro", "name": "Introduction", "type": "Text", "localized": false, "required": false, "validations": [{ "size": { "max": 300 } }], "disabled": false, "omitted": false },
+        { "id": "products", "name": "Products", "type": "Array", "localized": false, "required": false, "validations": [{ "size": { "max": 12 } }], "items": { "type": "Link", "linkType": "Entry", "validations": [{ "linkContentType": ["product"] }] }, "disabled": false, "omitted": false },
+        { "id": "ctaLabel", "name": "Call-to-action label", "type": "Symbol", "localized": false, "required": false, "validations": [], "disabled": false, "omitted": false },
+        { "id": "ctaTarget", "name": "Call-to-action category or page", "type": "Link", "linkType": "Entry", "localized": false, "required": false, "validations": [{ "linkContentType": ["category", "landingPage"] }], "disabled": false, "omitted": false }
+      ]
+    },
+    {
+      "sys": { "type": "ContentType", "id": "categoryCollectionSection", "version": 1 },
+      "name": "Category collection section",
+      "description": "Ordered category cards for a home or landing page.",
+      "displayField": "title",
+      "fields": [
+        { "id": "internalName", "name": "Internal name", "type": "Symbol", "localized": false, "required": true, "validations": [], "disabled": false, "omitted": false },
+        { "id": "title", "name": "Section title", "type": "Symbol", "localized": false, "required": true, "validations": [], "disabled": false, "omitted": false },
+        { "id": "intro", "name": "Introduction", "type": "Text", "localized": false, "required": false, "validations": [{ "size": { "max": 300 } }], "disabled": false, "omitted": false },
+        { "id": "categories", "name": "Categories", "type": "Array", "localized": false, "required": false, "validations": [{ "size": { "max": 12 } }], "items": { "type": "Link", "linkType": "Entry", "validations": [{ "linkContentType": ["category"] }] }, "disabled": false, "omitted": false }
+      ]
+    },
+    {
+      "sys": { "type": "ContentType", "id": "editorialSection", "version": 1 },
+      "name": "Editorial section",
+      "description": "Rich-text story or editorial content with optional imagery.",
+      "displayField": "title",
+      "fields": [
+        { "id": "internalName", "name": "Internal name", "type": "Symbol", "localized": false, "required": true, "validations": [], "disabled": false, "omitted": false },
+        { "id": "title", "name": "Section title", "type": "Symbol", "localized": false, "required": true, "validations": [], "disabled": false, "omitted": false },
+        { "id": "body", "name": "Body", "type": "RichText", "localized": false, "required": true, "validations": [], "disabled": false, "omitted": false },
+        { "id": "image", "name": "Image", "type": "Link", "linkType": "Asset", "localized": false, "required": false, "validations": [{ "linkMimetypeGroup": ["image"] }], "disabled": false, "omitted": false },
+        { "id": "imageAlt", "name": "Image alternative text", "type": "Symbol", "localized": false, "required": false, "validations": [{ "size": { "max": 160 } }], "disabled": false, "omitted": false }
+      ]
+    },
+    {
+      "sys": { "type": "ContentType", "id": "promoBannerSection", "version": 1 },
+      "name": "Promotional banner section",
+      "description": "Campaign or service message with an optional call to action.",
+      "displayField": "title",
+      "fields": [
+        { "id": "internalName", "name": "Internal name", "type": "Symbol", "localized": false, "required": true, "validations": [], "disabled": false, "omitted": false },
+        { "id": "title", "name": "Title", "type": "Symbol", "localized": false, "required": true, "validations": [], "disabled": false, "omitted": false },
+        { "id": "body", "name": "Body", "type": "Text", "localized": false, "required": false, "validations": [{ "size": { "max": 300 } }], "disabled": false, "omitted": false },
+        { "id": "image", "name": "Image", "type": "Link", "linkType": "Asset", "localized": false, "required": false, "validations": [{ "linkMimetypeGroup": ["image"] }], "disabled": false, "omitted": false },
+        { "id": "ctaLabel", "name": "Call-to-action label", "type": "Symbol", "localized": false, "required": false, "validations": [], "disabled": false, "omitted": false },
+        { "id": "ctaTarget", "name": "Internal call-to-action target", "type": "Link", "linkType": "Entry", "localized": false, "required": false, "validations": [{ "linkContentType": ["category", "product", "landingPage"] }], "disabled": false, "omitted": false },
+        { "id": "ctaUrl", "name": "External call-to-action URL", "type": "Symbol", "localized": false, "required": false, "validations": [{ "regexp": { "pattern": "^https?://|^/" } }], "disabled": false, "omitted": false }
+      ]
+    }
+  ],
+  "editorInterfaces": [],
+  "entries": [],
+  "assets": [],
+  "locales": [],
+  "webhooks": [],
+  "roles": [],
+  "contentTypeSnippets": [],
+  "tags": []
+}

@@ -7,6 +7,9 @@
     "build": "next build",
     "start": "next start",
     "generate:types": "node --env-file=.env.local ./node_modules/.bin/cf-content-types-generator -s $CONTENTFUL_SPACE_ID -t $CONTENTFUL_DELIVERY_TOKEN -o src/types/contentful -d -r -g -X",
+    "contentful:validate-schema": "node contentful/validate-schema.mjs",
+    "contentful:validate-seed": "node contentful/validate-seed.mjs",
+    "contentful:generate-types": "node contentful/generate-types.mjs",
     "lint": "eslint"
   },
   "dependencies": {
