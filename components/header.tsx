@@ -48,7 +48,7 @@ export default function Header({ settings }: Props) {
                   )}
                 </Link>
                 {children.length > 0 && (
-                  <div className='store-mega-menu invisible pointer-events-none opacity-0 transition duration-150 group-hover:visible group-hover:pointer-events-auto group-hover:opacity-100 group-focus-within:visible group-focus-within:pointer-events-auto group-focus-within:opacity-100'>
+                  <div className='store-mega-menu'>
                     <div className='mega-menu-inner'>
                       <p className='eyebrow'>Browse the collection</p>
                       <div className='mega-menu-grid'>
