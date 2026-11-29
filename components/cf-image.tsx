@@ -1,5 +1,5 @@
 import { assetUrl } from '@/lib/assets';
-import { CFAsset } from '@/lib/contentful';
+import type { CFAsset } from '@/lib/contentful';
 import Image from 'next/image';
 
 type Props = {
@@ -8,6 +8,7 @@ type Props = {
   priority?: boolean;
   fill?: boolean;
   className?: string;
+  alt?: string;
 };
 
 export default function CFImage({
@@ -16,19 +17,32 @@ export default function CFImage({
   priority = false,
   fill = false,
   className,
+  alt,
 }: Props) {
   const src = assetUrl(asset);
   if (!src || !asset) return null;
   const dims = asset.fields.file?.details?.image;
+  const imageAlt = alt ?? asset.fields.description ?? asset.fields.title ?? '';
+  if (fill) {
+    return (
+      <Image
+        src={src}
+        alt={imageAlt}
+        fill
+        sizes={sizes}
+        priority={priority}
+        className={className}
+      />
+    );
+  }
   return (
     <Image
       src={src}
-      alt={asset.fields.description || asset.fields.title || ''}
+      alt={imageAlt}
       width={dims?.width ?? 1200}
       height={dims?.height ?? 800}
       sizes={sizes}
       priority={priority}
-      //   fill={fill}
       className={className}
     />
   );

@@ -1,9 +1,16 @@
 import CFImage from '@/components/cf-image';
 import RichText from '@/components/rich-text';
 import { assetUrl } from '@/lib/assets';
-import { CFAsset, getAllSlugs, getProduct } from '@/lib/contentful';
+import { ProductGrid } from '@/components/storefront-cards';
+import {
+  getAllSlugs,
+  getProduct,
+  type CFAsset,
+  type CFEntry,
+} from '@/lib/contentful';
 import { seoMetadata } from '@/lib/seo';
-import { Metadata } from 'next';
+import type { TypeProduct } from '@/lib/types/contentful';
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Suspense } from 'react';
@@ -35,7 +42,11 @@ function ProductPageSkeleton() {
   return <article>Loading</article>;
 }
 
-function buildProductJsonLd(fields: Record<string, string>) {
+function buildProductJsonLd(fields: {
+  slug: string;
+  title: string;
+  shortDescription?: string;
+}) {
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000';
   const productUrl = `${baseUrl}/products/${fields.slug}`;
   return {
@@ -54,7 +65,7 @@ async function ProductPageView({ params }: ProductPageProps) {
   const fields = product.fields;
   const jsonLd = buildProductJsonLd(fields);
   const gallery: CFAsset[] = (fields.gallery ?? []).filter(
-    (a: CFAsset) => a.fields.file,
+    (asset): asset is CFAsset => Boolean(asset?.fields.file),
   );
   const images = gallery.filter((a) =>
     a.fields.file?.contentType?.startsWith('image/'),
@@ -78,6 +89,16 @@ async function ProductPageView({ params }: ProductPageProps) {
         <nav className='breadcrumb' aria-label='Breadcrumb'>
           <Link href='/'>Home</Link>
           <span aria-hidden='true'>/</span>
+          {fields.primaryCategory && (
+            <>
+              <Link
+                href={`/categories/${fields.primaryCategory.fields.slug}`}
+              >
+                {fields.primaryCategory.fields.name}
+              </Link>
+              <span aria-hidden='true'>/</span>
+            </>
+          )}
           <span aria-current='page'>{fields.title}</span>
         </nav>
         <div className='product-layout'>
@@ -162,6 +183,22 @@ async function ProductPageView({ params }: ProductPageProps) {
           <p className='eyebrow'>The details</p>
           <RichText document={fields.description} />
         </section>
+        {(fields.relatedProducts?.length ?? 0) > 0 && (
+          <section className='related-products' aria-labelledby='related-heading'>
+            <div className='section-heading'>
+              <div>
+                <p className='eyebrow'>Pairs well with</p>
+                <h2 id='related-heading'>More to explore</h2>
+              </div>
+            </div>
+            <ProductGrid
+              products={(fields.relatedProducts ?? []).filter(
+                (related): related is CFEntry<TypeProduct> =>
+                  Boolean(related?.fields),
+              )}
+            />
+          </section>
+        )}
       </article>
     </>
   );

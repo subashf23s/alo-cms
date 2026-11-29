@@ -53,6 +53,17 @@ contentful space import --space-id "$CONTENTFUL_SPACE_ID" --environment-id "$CON
 
 Set those environment variables in your shell or use the CLI's supported configuration; never commit the management token. The seed uses fixed entry IDs, so importing it again updates/replaces those demo entries rather than creating a second set. Keep real content out of the target IDs and use a disposable environment for initial testing.
 
-## Current storefront boundary
+## Storefront integration
 
-The existing routes consume `siteSettings`, `category`, and `product`; the home page currently hard-codes much of its hero copy, and the category route currently renders its intro without a product grid. This schema supplies the content model for those future editor-managed experiences, but the route/query wiring is intentionally a separate change. The existing `heroImage` setting remains available as a compatibility field while the home page is migrated to `homePage.sections`.
+The Next.js App Router reads the published entries through `lib/contentful.ts` using the generated types in `lib/types/contentful/index.ts`. The integration keeps published reads in the existing Next.js Cache Components cache and uses the Contentful Preview API for request-time draft preview.
+
+| Route | Contentful data |
+| --- | --- |
+| `/` | `siteSettings.homePage.sections`, rendered in the order selected in Contentful. |
+| `/categories` | All published categories. |
+| `/categories/[slug]` | Category details, featured products first, then products whose `primaryCategory` references the category. |
+| `/products` | All published products. |
+| `/products/[slug]` | Product copy, gallery, features, specifications, related products, and SEO fields. |
+| `/pages/[slug]` | Campaign/editorial page and its ordered reusable sections. |
+
+The header and footer use the menus referenced by `siteSettings`; navigation targets support categories, products, campaign pages, and external URLs. Optional assets are supported, so entries without uploaded images use storefront fallbacks. Contentful remains limited to merchandising and editorial data: prices, inventory, cart, and checkout belong to a commerce backend.

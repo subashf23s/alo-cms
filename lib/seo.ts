@@ -1,9 +1,22 @@
-import { Metadata } from 'next';
+import type { Metadata } from 'next';
+import type { CFAsset } from './contentful';
 import { assetUrl } from './assets';
 
-export function seoMetadata(f: Record<string, any> | null): Metadata {
+type SEOFields = {
+  seoTitle?: string;
+  title?: string;
+  name?: string;
+  seoDescription?: string;
+  shortDescription?: string;
+  excerpt?: string;
+  seoImage?: CFAsset;
+  coverImage?: CFAsset;
+  bannerImage?: CFAsset;
+};
+
+export function seoMetadata(f?: SEOFields | null): Metadata {
   if (!f) return {};
-  const title: string | undefined = f.seoTitle ?? f.title ?? f.name;
+  const title = f.seoTitle ?? f.title ?? f.name;
   const description: string | undefined =
     f.seoDescription ?? f.shortDescription ?? f.excerpt;
   const image =

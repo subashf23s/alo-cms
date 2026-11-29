@@ -17,7 +17,7 @@ const geistMono = Geist_Mono({
 });
 
 export async function generateMetadata(): Promise<Metadata> {
-  const fields = (await getSiteSettings()).fields;
+  const fields = (await getSiteSettings())?.fields;
   const name: string = fields?.siteName ?? 'Store';
   const image = assetUrl(fields?.logo);
   return {
@@ -35,7 +35,6 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function RootLayout({ children }: LayoutProps<'/'>) {
   const settings = await getSiteSettings();
-  // console.log('SETTINS', settings);
   return (
     <html
       lang='en'
@@ -44,7 +43,7 @@ export default async function RootLayout({ children }: LayoutProps<'/'>) {
       <body className='min-h-full flex flex-col'>
         <Header settings={settings} />
         <main className='flex-1 w-full'>{children}</main>
-        <Footer />
+        <Footer settings={settings} />
       </body>
     </html>
   );

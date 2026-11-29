@@ -1,4 +1,4 @@
-import { CFAsset } from './contentful';
+import type { CFAsset } from './contentful';
 
 export function assetUrl(asset?: CFAsset | null): string | null {
   const url = asset?.fields.file?.url;
