@@ -43,7 +43,7 @@ export default async function RootLayout({ children }: LayoutProps<'/'>) {
     >
       <body className='min-h-full flex flex-col'>
         <Header settings={settings} />
-        <main className='p-10'>{children}</main>
+        <main className='flex-1 w-full'>{children}</main>
         <Footer />
       </body>
     </html>

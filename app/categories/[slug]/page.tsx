@@ -2,6 +2,7 @@ import RichText from '@/components/rich-text';
 import { getAllSlugs, getCategory } from '@/lib/contentful';
 import { seoMetadata } from '@/lib/seo';
 import { Metadata } from 'next';
+import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Suspense } from 'react';
 
@@ -53,10 +54,25 @@ async function CategoriesPageView({ params }: CategoriesPageProps) {
         type='application/ld+json'
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <section className='text-center'>
-        <h1 className='text-2xl font-semibold'>{fields.name}</h1>
-        <RichText document={fields.intro} />
-      </section>
+      <article className='category-page'>
+        <nav className='breadcrumb' aria-label='Breadcrumb'>
+          <Link href='/'>Home</Link>
+          <span aria-hidden='true'>/</span>
+          <span aria-current='page'>{fields.name}</span>
+        </nav>
+        <section className='category-intro'>
+          <p className='eyebrow'>The collection</p>
+          <h1>{fields.name}</h1>
+          <div className='category-copy'>
+            <RichText document={fields.intro} />
+          </div>
+          <span className='category-seal' aria-hidden='true'>
+            ALO
+            <br />
+            EDIT
+          </span>
+        </section>
+      </article>
     </>
   );
 }

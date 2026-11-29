@@ -13,69 +13,101 @@ export default function Header({ settings }: Props) {
   const fields = settings?.fields ?? {};
   const items = resolved(fields.headerMenu?.fields.items);
   return (
-    <header className='px-10 py-5 flex items-end gap-8 border-b border-b-gray-200 relative'>
-      <Link href={'/'}>
-        {fields.logo ? (
-          <CFImage
-            asset={fields.logo}
-            sizes='120px'
-            className='logo'
-            priority
-          />
-        ) : (
-          (fields.siteName ?? 'Store')
-        )}
-      </Link>
-      <nav className='flex gap-4 items-center'>
-        {items.map((item) => {
-          const children = resolved(item.fields.children);
-          return (
-            <div key={item.sys.id} className='group'>
-              <Link
-                href={navHref(item)}
-                className='py-10 relative text-gray-600 text-lg font-light  hover:underline'
-              >
-                {item.fields.label}
-              </Link>
-              {children.length > 0 && (
-                <div className='absolute left-10 right-10 top-18 bg-white shadow invisible group-hover:visible px-10 py-5 border-t border-t-gray-200'>
-                  <div className='grid grid-cols-6'>
-                    {children.map((child) => {
-                      const grandChildren = resolved(child.fields.children);
-                      return (
-                        <ul key={child.sys.id}>
-                          <li className='pb-3'>
-                            <Link
-                              href={navHref(child)}
-                              className='relative text-black text-base font-light hover:underline'
-                            >
-                              {child.fields.label}
-                            </Link>
-                          </li>
-                          {grandChildren.length > 0 && (
-                            <>
+    <header className='store-header'>
+      <div className='store-header-inner'>
+        <Link
+          href='/'
+          className='store-brand focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#294c3c]'
+          aria-label={fields.siteName ?? 'Home'}
+        >
+          {fields.logo ? (
+            <CFImage
+              asset={fields.logo}
+              sizes='160px'
+              className='store-logo'
+              priority
+            />
+          ) : (
+            <span>{fields.siteName ?? 'Store'}</span>
+          )}
+        </Link>
+        <nav className='store-nav' aria-label='Main navigation'>
+          {items.map((item) => {
+            const children = resolved(item.fields.children);
+            return (
+              <div key={item.sys.id} className='store-nav-item group'>
+                <Link
+                  href={navHref(item)}
+                  className='store-nav-link focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#294c3c]'
+                >
+                  {item.fields.label}
+                  {children.length > 0 && (
+                    <span className='nav-caret' aria-hidden='true'>
+                      +
+                    </span>
+                  )}
+                </Link>
+                {children.length > 0 && (
+                  <div className='store-mega-menu invisible pointer-events-none opacity-0 transition duration-150 group-hover:visible group-hover:pointer-events-auto group-hover:opacity-100 group-focus-within:visible group-focus-within:pointer-events-auto group-focus-within:opacity-100'>
+                    <div className='mega-menu-inner'>
+                      <p className='eyebrow'>Browse the collection</p>
+                      <div className='mega-menu-grid'>
+                        {children.map((child) => {
+                          const grandChildren = resolved(child.fields.children);
+                          return (
+                            <div key={child.sys.id} className='mega-menu-column'>
+                              <Link
+                                href={navHref(child)}
+                                className='mega-menu-title focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#294c3c]'
+                              >
+                                {child.fields.label}
+                              </Link>
                               {grandChildren.map((grandChild) => (
-                                <li key={grandChild.sys.id} className='pb-1'>
-                                  <Link
-                                    href={navHref(grandChild)}
-                                    className='relative text-gray-600 text-base font-light hover:underline'
-                                  >
-                                    {grandChild.fields.label}
-                                  </Link>
-                                </li>
+                                <Link
+                                  key={grandChild.sys.id}
+                                  href={navHref(grandChild)}
+                                  className='mega-menu-link focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#294c3c]'
+                                >
+                                  {grandChild.fields.label}
+                                </Link>
                               ))}
-                            </>
-                          )}
-                        </ul>
-                      );
-                    })}
+                            </div>
+                          );
+                        })}
+                      </div>
+                    </div>
                   </div>
-                </div>
-              )}
-            </div>
-          );
-        })}
-      </nav>
+                )}
+                {children.length > 0 && (
+                  <details className='mobile-menu-disclosure'>
+                    <summary
+                      aria-label={`Browse ${item.fields.label}`}
+                      className='focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#294c3c]'
+                    >
+                      +
+                    </summary>
+                    <div className='mobile-menu-panel'>
+                      {children.map((child) => (
+                        <div key={child.sys.id}>
+                          <Link href={navHref(child)}>{child.fields.label}</Link>
+                          {resolved(child.fields.children).map((grandChild) => (
+                            <Link
+                              key={grandChild.sys.id}
+                              href={navHref(grandChild)}
+                            >
+                              {grandChild.fields.label}
+                            </Link>
+                          ))}
+                        </div>
+                      ))}
+                    </div>
+                  </details>
+                )}
+              </div>
+            );
+          })}
+        </nav>
+      </div>
     </header>
   );
 }

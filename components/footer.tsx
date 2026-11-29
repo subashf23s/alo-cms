@@ -1,7 +1,8 @@
 export default function Footer() {
   return (
-    <footer className='bg-black text-white p-10 '>
-      <h4 className='text-center'>All rights Reserved.</h4>
+    <footer className='store-footer'>
+      <span>Thoughtful things for everyday life.</span>
+      <span>All rights reserved.</span>
     </footer>
   );
 }

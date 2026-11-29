@@ -1,8 +1,10 @@
 import CFImage from '@/components/cf-image';
 import RichText from '@/components/rich-text';
+import { assetUrl } from '@/lib/assets';
 import { CFAsset, getAllSlugs, getProduct } from '@/lib/contentful';
 import { seoMetadata } from '@/lib/seo';
 import { Metadata } from 'next';
+import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Suspense } from 'react';
 
@@ -60,60 +62,106 @@ async function ProductPageView({ params }: ProductPageProps) {
   const videos = gallery.filter((a) =>
     a.fields.file?.contentType?.startsWith('video/'),
   );
-  const specs = Object.entries((fields.specs ?? {}) as Record<string, unknown>);
+  const specs = Object.entries(
+    (fields.specs ?? {}) as Record<string, unknown>,
+  ).filter(([, value]) => value !== null && value !== undefined);
   const badges: string[] = fields.badges ?? [];
   const features: string[] = fields.features ?? [];
+  const galleryItems = [...images, ...videos];
   return (
     <>
       <script
         type='application/ld+json'
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <article>
-        <h1>{slug}</h1>
-        {/* <pre>{JSON.stringify(fields)}</pre> */}
-        {/* Product Layout */}
-        <div className='grid grid-cols-3 gap-4 border-b border-b-gray-500 pb-10 mb-10'>
-          {/* Gallery */}
-          <div className='col-span-2 grid grid-cols-2 gap-4'>
-            {images.map((a, i) => (
-              <div key={i} className='relative aspect-square'>
-                <CFImage
-                  key={i}
-                  asset={a}
-                  // fill
-                  priority={i < 2}
-                  sizes='(min-width: 900px) 12vw, 25vw'
-                  className='object-cover'
-                />
+      <article className='product-page'>
+        <nav className='breadcrumb' aria-label='Breadcrumb'>
+          <Link href='/'>Home</Link>
+          <span aria-hidden='true'>/</span>
+          <span aria-current='page'>{fields.title}</span>
+        </nav>
+        <div className='product-layout'>
+          <section className='product-gallery' aria-label='Product gallery'>
+            {galleryItems.length > 0 ? (
+              galleryItems.map((asset, index) => {
+                const source = assetUrl(asset);
+                if (!source) return null;
+                return (
+                  <div
+                    key={`${source}-${index}`}
+                    className='product-gallery-item'
+                  >
+                    {asset.fields.file?.contentType?.startsWith('video/') ? (
+                      <video
+                        controls
+                        preload='metadata'
+                        className='product-video'
+                        aria-label={
+                          asset.fields.title ?? `${fields.title} video`
+                        }
+                      >
+                        <source
+                          src={source}
+                          type={asset.fields.file.contentType}
+                        />
+                      </video>
+                    ) : (
+                      <CFImage
+                        asset={asset}
+                        priority={index === 0}
+                        sizes='(min-width: 1024px) 42vw, (min-width: 640px) 50vw, 100vw'
+                        className='product-image'
+                      />
+                    )}
+                  </div>
+                );
+              })
+            ) : (
+              <div className='product-image-empty'>
+                <span>{fields.title}</span>
               </div>
-            ))}
-          </div>
-          {/* Product Info */}
-          <div className=''>
-            <div className='flex items-center gap-4 flex-wrap'>
-              {badges.map((b) => (
-                <span key={b} className='uppercase'>
-                  {b}
-                </span>
+            )}
+          </section>
+          <section className='product-details'>
+            <p className='eyebrow'>Thoughtfully selected</p>
+            <div className='product-badges'>
+              {badges.map((badge) => (
+                <span key={badge}>{badge}</span>
               ))}
             </div>
-            <h1 className='text-2xl font-semibold'>{fields.title}</h1>
+            <h1>{fields.title}</h1>
             {fields.shortDescription && (
-              <p className='text-base text-gray-800'>
+              <p className='product-short-description'>
                 {fields.shortDescription}
               </p>
             )}
             {features.length > 0 && (
-              <ul className='list-disc ml-6 py-4 text-gray-700 text-sm'>
-                {features.map((x) => (
-                  <li key={x}>{x}</li>
+              <ul className='product-features'>
+                {features.map((feature) => (
+                  <li key={feature}>{feature}</li>
                 ))}
               </ul>
             )}
-          </div>
+            {specs.length > 0 && (
+              <dl className='product-specs'>
+                {specs.map(([label, value]) => (
+                  <div key={label}>
+                    <dt>{label}</dt>
+                    <dd>
+                      {typeof value === 'object'
+                        ? JSON.stringify(value)
+                        : String(value)}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            )}
+          </section>
         </div>
-        <RichText document={fields.description} />
+        <section className='product-description'>
+          <p className='eyebrow'>The details</p>
+          <RichText document={fields.description} />
+        </section>
       </article>
     </>
   );
