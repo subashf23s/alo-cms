@@ -155,6 +155,7 @@ summary:focus-visible {
 .mega-menu-inner {
   margin-inline: auto;
   padding-block: 2rem 2.5rem;
+  padding-inline: 2rem;
 }
 
 .mega-menu-grid {
